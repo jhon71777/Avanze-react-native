@@ -131,6 +131,27 @@ Los correos se envían por SMTP con `SENDER_EMAIL` y `SENDER_PASSWORD` (en Gmail
   - **DMARC**: un TXT en `_dmarc.tu-dominio`, empezando por `v=DMARC1; p=none; rua=mailto:dmarc@tu-dominio` y subiendo a `p=quarantine` cuando los reportes salgan limpios.
   - Gmail exige SPF, DKIM y DMARC a quien envía más de 5.000 correos al día a cuentas de Gmail.
 
+## Asistente RAG
+
+El chat web y el de Expo usan `POST /asistente/chat`. El backend compara cada pregunta con una selección del manual de usuario mediante vectores TF‑IDF y similitud coseno. Normaliza tildes y variantes del español, como «anular» y «cancelar». El generador recibe los fragmentos más relevantes junto con el historial reciente y devuelve una respuesta con referencias a esos fragmentos. El índice se carga en memoria y se reconstruye al reiniciar el backend después de editar el corpus.
+
+### Demostración
+
+1. Abre el icono del asistente y pregunta **¿Puedo anular el turno que aparté y qué pasa con el pago?**
+2. Abre **Ver fuente** para mostrar qué información recuperó. La respuesta debería citar la sección 5.4, página 16, que documenta la cancelación voluntaria y la reversión del pago simulado.
+3. Pregunta **¿Cuánto cuesta la suscripción premium de EV Charge?** El asistente indica que el manual no contiene evidencia suficiente.
+4. En la [documentación local de la API](http://127.0.0.1:8000/docs), abre `POST /asistente/chat` y prueba el ejemplo. Muestra los campos `respuesta`, `modo` y `fuentes` de la respuesta.
+
+La demo generativa requiere `OPENAI_API_KEY` en el backend, conexión y crédito disponible en el proveedor. Con generación, el chat muestra **Respuesta generada con el manual** (`modo: rag`). Si la generación no está disponible, muestra **Consulta directa del manual** (`modo: documental`). Si no hay evidencia, devuelve `modo: sin_evidencia`.
+
+| Archivo | Función |
+| --- | --- |
+| `app/routes/asistente_routes.py` | Recibe la consulta y publica la respuesta del asistente. |
+| `app/services/asistente_retrieval.py` | Construye el índice y selecciona fragmentos. |
+| `app/data/manual_asistente.json` | Guarda los fragmentos revisados con título, sección y página. |
+| `app/services/asistente_service.py` | Llama al modelo, valida las referencias y construye la respuesta documental si hace falta. |
+| `frontend/src/components/AsistenteChat.tsx` y `../mobile/src/components/AsistenteChat.tsx` | Muestran la respuesta y permiten desplegar sus fuentes. |
+
 ## Comprobaciones
 
 Backend:
