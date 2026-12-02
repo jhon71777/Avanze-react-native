@@ -1,0 +1,123 @@
+[
+  {
+    "id": "recuperar-contrasena",
+    "seccion": "4.3",
+    "pagina": 11,
+    "titulo": "Recuperar la contraseña",
+    "consultas": "olvidé clave restablecer contraseña acceso cuenta correo PIN código vencido caducado",
+    "fragmento": "En el formulario de acceso, toca Olvidé mi contraseña. Ingresa el correo con el que te registraste y selecciona Generar código. Revisa el correo, incluida la carpeta de no deseados. En la app, escribe el código de seis dígitos dentro de los diez minutos siguientes. Selecciona Revisar código, introduce la nueva contraseña y su confirmación y toca Cambiar contraseña."
+  },
+  {
+    "id": "editar-perfil",
+    "seccion": "4.5",
+    "pagina": 12,
+    "titulo": "Editar tu perfil y tus preferencias",
+    "consultas": "perfil datos personales nombre apariencia tema oscuro claro editar cambiar contraseña actual",
+    "fragmento": "En Mi perfil puedes actualizar tus datos, elegir la apariencia y decidir si tu nombre aparece en las reservas. Usa Guardar cambios después de editar tus datos. Si tienes acceso a la cuenta, entra en Cambiar contraseña e introduce la actual, la nueva y su confirmación en el formulario de EV Charge."
+  },
+  {
+    "id": "registrar-vehiculo",
+    "seccion": "4.6",
+    "pagina": 12,
+    "titulo": "Registrar y activar un vehículo en móvil",
+    "consultas": "agregar registrar añadir activar seleccionar vehículo carro auto coche marca modelo año autonomía conector",
+    "fragmento": "En el panel de conductor, abre Vehículos y toca Agregar vehículo. Completa la marca, el modelo, el año, la autonomía y el tipo de conector. Toca Guardar y, si aparece la opción, usa Activar en el vehículo que quieras utilizar."
+  },
+  {
+    "id": "encontrar-estacion",
+    "seccion": "5.1",
+    "pagina": 13,
+    "titulo": "Encontrar estaciones y conectores compatibles",
+    "consultas": "buscar ubicar mapa estación cerca departamento tipo conector compatible enchufe toma CCS Tipo 1 Tipo 2 GB/T",
+    "fragmento": "Abre el mapa desde Inicio. Usa Filtros para seleccionar Tipo de conector o Departamento. Si tienes un vehículo registrado, también puedes usar el filtro Vehículo cuando aparezca. Al seleccionar un marcador, la ficha muestra los datos de la estación. Con sesión iniciada puedes consultar sus conectores, potencia y disponibilidad. Compara el conector de tu vehículo con el que aparece en el cargador."
+  },
+  {
+    "id": "ruta-y-estado",
+    "seccion": "5.2",
+    "pagina": 14,
+    "titulo": "Consultar la ruta y el estado de un cargador",
+    "consultas": "cómo llegar navegación ruta ubicación posición GPS distancia permiso mapa estado disponible libre ocupado mantenimiento fuera servicio ahora hoy",
+    "fragmento": "Para calcular una ruta, habilita el permiso de ubicación, abre la ficha de tu destino y selecciona Cómo llegar. Antes de salir, comprueba el estado en la tarjeta del cargador dentro de la ficha. Allí puedes ver si está disponible, reservado o fuera de servicio. La estación también puede estar en mantenimiento. Para saber la disponibilidad actual de una estación concreta, revisa su ficha en el mapa."
+  },
+  {
+    "id": "crear-reserva",
+    "seccion": "5.3",
+    "pagina": 15,
+    "titulo": "Reservar un cargador y consultar el costo",
+    "consultas": "crear nueva reservar hacer apartar agendar turno cita franja reservar pagar costo valor cotización precio tarifa duración horario",
+    "fragmento": "Inicia sesión como conductor y abre la ficha de una estación habilitada. Selecciona un cargador compatible y disponible, elige la fecha, la hora de inicio y la duración, y revisa el costo estimado. Selecciona Reservar y pagar y completa el pago simulado. Consulta Reservas en tu panel para verificar el resultado antes de repetir el pago."
+  },
+  {
+    "id": "cancelar-reserva",
+    "seccion": "5.4",
+    "pagina": 16,
+    "titulo": "Cancelar una reserva y revisar el reembolso",
+    "consultas": "cancelar anular deshacer desistir reserva turno cita aparté agendé reembolso reintegro devolución dinero reverso pago voluntaria",
+    "fragmento": "Inicia sesión con la cuenta que hizo la reserva. En el panel, abre Reservas, selecciona Cancelar en una reserva pendiente o activa y confirma. La reserva queda cancelada y se libera el cupo. Si había un pago simulado, el importe se revierte en la cancelación voluntaria. Si la carga ya empezó, usa Terminar carga después de desconectar el vehículo."
+  },
+  {
+    "id": "editar-reserva",
+    "seccion": "5.4",
+    "pagina": 16,
+    "titulo": "Editar el horario de una reserva pendiente",
+    "consultas": "editar cambiar mover reprogramar aplazar modificar reagendar cambiar horario fecha horas reserva pendiente activa",
+    "fragmento": "En Reservas, elige Editar en una reserva pendiente, ajusta el horario y selecciona Guardar cambios. El horario se actualiza si la nueva franja sigue disponible. Editar está disponible para las reservas pendientes."
+  },
+  {
+    "id": "cargar-con-qr",
+    "seccion": "5.5",
+    "pagina": 17,
+    "titulo": "Iniciar y terminar una carga con QR",
+    "consultas": "QR escanear cámara bahía sesión iniciar terminar carga código llegada tarde inasistencia vencimiento no llego",
+    "fragmento": "Con una reserva activa, abre Reservas en el teléfono y toca Escanear QR. Puedes escanear desde 15 minutos antes hasta 30 minutos después de la hora reservada. Escanea el QR del cargador asignado o escribe su código a mano. Una vez desconectado el vehículo, toca Terminar carga y confirma. Si transcurren más de 30 minutos sin registrar tu llegada, EV Charge cancela la reserva por inasistencia y el pago simulado no se devuelve."
+  },
+  {
+    "id": "reportar-falla",
+    "seccion": "5.6",
+    "pagina": 18,
+    "titulo": "Reportar una falla en una estación",
+    "consultas": "reportar informar avisar denunciar falla avería roto dañado problema cargador estación incidencia reporte",
+    "fragmento": "Inicia sesión y abre la ficha de la estación. Selecciona Reportar, elige el tipo de problema y descríbelo. Toca Enviar reporte. Desde Reportes puedes consultar el estado y editar o eliminar tus propios reportes mientras estén abiertos."
+  },
+  {
+    "id": "favoritos-y-calificaciones",
+    "seccion": "5.6",
+    "pagina": 18,
+    "titulo": "Guardar favoritos y calificar estaciones",
+    "consultas": "favorito guardar quitar favorito calificar valoración reseña estrellas comentario valorar estación",
+    "fragmento": "Inicia sesión y abre la ficha de la estación. Usa Favorito para guardarla y consulta la lista en Favoritos. Para valorar una visita, selecciona Calificar, elige las estrellas, escribe un comentario si lo deseas y envía la calificación. Puedes revisar tus valoraciones en Calificaciones."
+  },
+  {
+    "id": "metodos-y-avisos",
+    "seccion": "5.7",
+    "pagina": 19,
+    "titulo": "Gestionar métodos de pago y consultar notificaciones",
+    "consultas": "agregar método pago simulado tarjeta gestionar editar borrar pago aviso notificación campana consumo historial carga",
+    "fragmento": "En el panel de conductor, abre Pagos y selecciona Agregar método. Completa el formulario con datos de prueba. Los métodos registrados se pueden editar o eliminar en esa pantalla. En la campana puedes revisar los avisos de tu cuenta, como una reserva cancelada o una carga validada. Consulta Cargas para ver las sesiones validadas y sus estimaciones de energía y costo."
+  },
+  {
+    "id": "comprar-productos",
+    "seccion": "5.8",
+    "pagina": 20,
+    "titulo": "Comprar y seguir un pedido",
+    "consultas": "comprar producto catálogo pedido envío entrega compra tienda artículo seguimiento mensaje",
+    "fragmento": "Inicia sesión, abre Productos y selecciona Comprar en el artículo. Completa los datos ficticios de envío y continúa al pago simulado. Para consultar el estado o escribir sobre un pedido, abre Compras, selecciona Ver pedido y usa la conversación del pedido."
+  },
+  {
+    "id": "problema-reserva",
+    "seccion": "6",
+    "pagina": 25,
+    "titulo": "Resolver problemas al reservar",
+    "consultas": "por qué no puedo reservar sale error no me deja bloqueo pasado ocupado eligieron cargador incompatible sin disponibilidad",
+    "frases": ["no puedo reservar", "no puedo hacer una reserva", "no me deja reservar", "error al reservar"],
+    "fragmento": "Inicia sesión como conductor. Comprueba la compatibilidad del conector, el estado del cargador y que la fecha y la hora sean futuras. Si otro usuario reservó el cargador antes de confirmar, vuelve a la ficha y elige otro cargador u otro horario."
+  },
+  {
+    "id": "contactar-soporte",
+    "seccion": "8",
+    "pagina": 27,
+    "titulo": "Contactar al equipo de EV Charge",
+    "consultas": "soporte ayuda contactar contacto formulario equipo escribir atención servicio cliente asistencia duda error aplicación",
+    "fragmento": "Para dudas sobre tu cuenta o el uso de EV Charge, abre Contacto desde Inicio, completa el formulario y selecciona Enviar consulta. Si tu duda es sobre una compra existente, puedes escribir desde la conversación en Compras. Para informar una falla de una estación, usa Reportar en la ficha de esa estación."
+  }
+]

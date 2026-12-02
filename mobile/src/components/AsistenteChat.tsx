@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { preguntarAsistente, type MensajeAsistente } from '../api/asistente.api';
+import { preguntarAsistente, type MensajeChat } from '../api/asistente.api';
 import { ApiError, esFalloDeConexion } from '../api/httpClient';
 import { useTheme } from '../theme/ThemeContext';
 import { BREAKPOINT_ESCRITORIO, Radius } from '../theme/spacing';
@@ -11,9 +11,40 @@ import { useCapa } from './capas';
 import { CapaNotificaciones } from './Notificaciones';
 import { Aparecer, PuntosEscribiendo } from './animacion';
 
-const SALUDO = 'Hola, soy el asistente de EV Charge. Puedes preguntarme sobre la plataforma, movilidad eléctrica, estaciones, rutas, reservas o tu cuenta.';
-const INICIALES = ['¿Qué cargador sirve para mi vehículo?', '¿Cómo hago una reserva?', '¿Por qué no puedo reservar?'];
+const SALUDO = 'Hola, soy el asistente de EV Charge. Pregúntame cómo usar la plataforma y te mostraré qué parte del manual respalda la respuesta.';
+const INICIALES = ['¿Cómo cancelo una reserva?', '¿Qué cargador sirve para mi vehículo?', '¿Cómo reporto una falla?'];
 const INACTIVIDAD_MS = 120000;
+
+function FuentesRespuesta({ modo, fuentes }: NonNullable<MensajeChat['evidencia']>) {
+  const { colors } = useTheme();
+  const [visible, setVisible] = useState(false);
+  if (!fuentes?.length) return null;
+  const origen = modo === 'rag' ? 'Respuesta generada con el manual' : 'Consulta directa del manual';
+  let accion = fuentes.length === 1 ? 'Ver fuente' : `Ver fuentes (${fuentes.length})`;
+  if (visible) accion = fuentes.length === 1 ? 'Ocultar fuente' : 'Ocultar fuentes';
+
+  return (
+    <View style={[styles.evidencia, { borderTopColor: colors.borderStrong }]}>
+      <Text style={{ fontSize: 11, color: colors.textDim }}>{origen}</Text>
+      <Pressable
+        onPress={() => setVisible(!visible)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: visible }}
+        style={styles.accionFuente}
+      >
+        <Text style={{ color: colors.primary, fontWeight: '700', fontSize: 13 }}>{accion}</Text>
+        <Icono name={visible ? 'chevron-up' : 'chevron-down'} size={11} color={colors.primary} />
+      </Pressable>
+      {visible && fuentes.map((fuente) => (
+        <View key={fuente.id} style={[styles.fuente, { backgroundColor: colors.card, borderLeftColor: colors.primary }]}>
+          <Text style={{ color: colors.text, fontWeight: '700', fontSize: 13 }}>{fuente.titulo}</Text>
+          <Text style={{ color: colors.textDim, fontSize: 11 }}>Manual de usuario · Sección {fuente.seccion} · Pág. {fuente.pagina}</Text>
+          <Text style={{ color: colors.text, fontSize: 12, lineHeight: 17 }}>{fuente.fragmento}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
 
 export function AsistenteChat({ elevado = false }: { elevado?: boolean }) {
   const { colors } = useTheme();
@@ -23,10 +54,10 @@ export function AsistenteChat({ elevado = false }: { elevado?: boolean }) {
   const [abierto, setAbierto] = useState(false);
   const [cargando, setCargando] = useState(false);
   const [pregunta, setPregunta] = useState('');
-  const [mensajes, setMensajes] = useState<MensajeAsistente[]>([{ role: 'assistant', content: SALUDO }]);
+  const [mensajes, setMensajes] = useState<MensajeChat[]>([{ role: 'assistant', content: SALUDO }]);
   const [sugerencias, setSugerencias] = useState(INICIALES);
   const ultimaActividad = useRef(Date.now());
-  const lista = useRef<FlatList<MensajeAsistente>>(null);
+  const lista = useRef<FlatList<MensajeChat>>(null);
   const capa = useCapa(abierto && !escritorio);
 
   useEffect(() => {
@@ -57,7 +88,8 @@ export function AsistenteChat({ elevado = false }: { elevado?: boolean }) {
     setCargando(true);
     try {
       const data = await preguntarAsistente(limpio, historialPrevio.slice(-11));
-      setMensajes((actual) => [...actual, { role: 'assistant', content: data.respuesta }]);
+      const { respuesta, modo, fuentes } = data;
+      setMensajes((actual) => [...actual, { role: 'assistant', content: respuesta, evidencia: { modo, fuentes } }]);
       setSugerencias(data.sugerencias?.length ? data.sugerencias : INICIALES);
     } catch (error) {
       const mensaje = error instanceof ApiError && error.status === 429
@@ -75,7 +107,7 @@ export function AsistenteChat({ elevado = false }: { elevado?: boolean }) {
         <View style={[styles.avatar, { backgroundColor: colors.primary }]}><Icono name="robot" size={16} color="#fff" /></View>
         <View style={{ flex: 1 }}>
           <Text style={{ color: colors.text, fontWeight: '800' }}>Asistente EV Charge</Text>
-          <Text style={{ color: colors.textDim, fontSize: 12 }}>Conversa sobre lo que necesites</Text>
+          <Text style={{ color: colors.textDim, fontSize: 12 }}>Respuestas del manual de usuario</Text>
         </View>
         <Pressable onPress={() => setAbierto(false)} hitSlop={10} accessibilityLabel="Cerrar asistente">
           <Icono name="xmark" size={18} color={colors.textDim} />
@@ -92,6 +124,7 @@ export function AsistenteChat({ elevado = false }: { elevado?: boolean }) {
               ? { backgroundColor: colors.primary }
               : { backgroundColor: colors.cardElevated, borderColor: colors.border, borderWidth: 1 }]}>
               <Text style={{ color: item.role === 'user' ? '#fff' : colors.text, fontSize: 14, lineHeight: 20 }}>{item.content}</Text>
+              {item.evidencia && <FuentesRespuesta {...item.evidencia} />}
             </View>
           </Aparecer>
         )}
@@ -157,6 +190,9 @@ const styles = StyleSheet.create({
   cabecera: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderBottomWidth: 1 },
   avatar: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   burbuja: { maxWidth: '85%', paddingHorizontal: 12, paddingVertical: 9, borderRadius: 14 },
+  evidencia: { marginTop: 10, paddingTop: 8, borderTopWidth: 1 },
+  accionFuente: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36, alignSelf: 'flex-start' },
+  fuente: { gap: 4, marginBottom: 6, padding: 8, borderRadius: 6, borderLeftWidth: 2 },
   sugerencias: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 12, paddingBottom: 8 },
   sugerencia: { borderWidth: 1, borderRadius: Radius.full, paddingHorizontal: 10, paddingVertical: 6 },
   entrada: { flexDirection: 'row', gap: 8, padding: 10, borderTopWidth: 1, alignItems: 'center' },

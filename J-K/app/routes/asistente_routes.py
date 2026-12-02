@@ -1,15 +1,17 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Request
 
 from app.schemas.asistente_schema import AsistenteChatRequest, AsistenteChatResponse
 from app.services.asistente_service import responder
+from app.utils.rate_limit import error_demasiados_intentos, ip_cliente
 
 router = APIRouter(prefix="/asistente", tags=["Asistente"])
 
 
 @router.post("/chat", response_model=AsistenteChatResponse)
 def chat(data: AsistenteChatRequest, request: Request):
-    cliente = request.client.host if request.client else "unknown"
-    respuesta, sugerencias, respaldo, error = responder(data.pregunta, data.historial, f"ip:{cliente}")
-    if error == "rate_limit":
-        raise HTTPException(status_code=429, detail="Has alcanzado el límite temporal de consultas. Intenta nuevamente en un momento.")
-    return AsistenteChatResponse(respuesta=respuesta, sugerencias=sugerencias, respaldo_local=respaldo)
+    respuesta = responder(data.pregunta, data.historial, f"ip:{ip_cliente(request)}")
+    if respuesta is None:
+        raise error_demasiados_intentos(
+            "Has alcanzado el límite temporal de consultas. Intenta nuevamente en un momento."
+        )
+    return respuesta
